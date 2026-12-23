@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quina musical de Nadal</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:#e9e6e1;color:#1d1d1f;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:12px 20px;background:#1d1d1f;color:#fff;font-size:14px}
+.bar button{font:inherit;font-weight:600;padding:8px 16px;border:0;border-radius:6px;background:#fff;color:#1d1d1f;cursor:pointer}
+.bar .hint{color:#c9c9c9}
+
+.page{width:210mm;height:297mm;margin:8mm auto;background:#fff;padding:9mm 10mm;display:flex;flex-direction:column;box-shadow:0 2px 12px rgba(0,0,0,.2);overflow:hidden}
+.r1{--a:#B42318;--b:#E7B4AE;--t:#FFF8F6}
+.r2{--a:#3B3A9A;--b:#B9B8E6;--t:#F7F7FF}
+
+/* cartró */
+.card{flex:1;display:flex;flex-direction:column;border:1.2mm solid var(--a);border-radius:5mm;padding:4mm;min-height:0}
+.card header{display:flex;align-items:flex-end;justify-content:space-between;gap:4mm;margin-bottom:3mm}
+.card h2{margin:0;font-size:16pt;line-height:1.1;color:var(--a)}
+.card .sub{font-size:10pt;color:#444;margin-top:.8mm}
+.card .meta{font-size:10.5pt;white-space:nowrap}
+.card .meta b{color:var(--a)}
+.card .line{display:inline-block;width:34mm;border-bottom:.3mm solid #555;margin-left:1.5mm}
+.grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:2.5mm;min-height:0}
+.cell{border:.5mm solid var(--b);border-radius:3mm;background:var(--t);display:flex;align-items:center;justify-content:center;overflow:hidden;min-width:0;min-height:0}
+.cut{flex:none;height:9mm;display:flex;align-items:center;gap:2mm;color:#888;font-size:9pt}
+.cut::before,.cut::after{content:"";flex:1;border-top:.3mm dashed #999}
+
+/* pistes */
+.clue{display:flex;align-items:center;justify-content:center;gap:1mm;line-height:1;white-space:nowrap;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
+.n1{font-size:20mm}.n2{font-size:13.5mm}.n3{font-size:9.5mm}
+.stack{flex-direction:column;gap:0;font-size:11.5mm}
+.dk{filter:brightness(.7) contrast(1.6)} /* el fum surt massa clar en paper */
+.clue svg{width:1.2em;height:1.2em;display:block}
+
+/* vistes */
+#game,#sheets,#xuleta{display:none}
+body[data-view="joc"] #game{display:grid}
+body[data-view="fulls"] #sheets,body[data-view="xuleta"] #xuleta{display:block}
+
+/* bingo virtual (tele) */
+#game{min-height:100vh;grid-template-rows:auto 1fr auto;background:var(--bg);color:#FFF8EC}
+#game.g0{--bg:#12301F;--panel:#1B4530;--acc:#C9382B;--acct:#fff;--gold:#F4C95D}
+#game.g1{--bg:#1B1A4A;--panel:#2A2970;--acc:#F08A24;--acct:#1d1d1f;--gold:#F4C95D}
+#game button{font:inherit;cursor:pointer;border-radius:999px;border:2px solid rgba(255,248,236,.45);background:transparent;color:inherit;padding:1.2vh 2vw;font-size:2.2vh;font-weight:600}
+#game button:disabled{opacity:.4;cursor:default}
+#game button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:1.5vh 2vw;padding:2vh 3vw;background:var(--panel)}
+.brand{font-size:3.2vh;font-weight:800;margin-right:auto}
+.tabs{display:flex;gap:.8vw}
+#game .tabs button[aria-pressed="true"]{background:#FFF8EC;color:#1d1d1f;border-color:#FFF8EC}
+.status{font-size:2.6vh;font-weight:700;display:flex;gap:2vw}
+.status #count{color:var(--gold);font-variant-numeric:tabular-nums}
+.main{display:grid;grid-template-columns:1.25fr 1fr;gap:3vw;align-items:center;padding:2vh 3vw;min-height:0}
+.stage{display:flex;flex-direction:column;align-items:center;gap:2.5vh;min-width:0}
+.ball{--d:min(40vh,26vw);width:var(--d);height:var(--d);border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 34% 28%,#fff,#f4ead6 58%,#d8cbb0);border:calc(var(--d)*.045) solid var(--acc);box-shadow:0 1.5vh 4vh rgba(0,0,0,.45);color:#1d1d1f;font-size:calc(var(--d)*.5);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.ball.spin{animation:wob .28s linear infinite}
+.ball.pop{animation:pop .45s ease-out}
+@keyframes wob{0%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-1.2vh)}100%{transform:rotate(-5deg) translateY(0)}}
+@keyframes pop{from{transform:scale(1.18)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.ball.spin,.ball.pop{animation:none}}
+.reveal{min-height:24vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1.5vh;text-align:center}
+.reveal .mode{font-size:2.6vh;color:rgba(255,248,236,.75)}
+.reveal .hintline{font-size:clamp(20px,4.2vh,52px);font-weight:700;line-height:1.2;max-width:28em;text-wrap:balance}
+.reveal .win{font-size:clamp(22px,4.6vh,56px);font-weight:800;color:var(--gold)}
+.reveal .emo{background:#FFF8EC;border-radius:2vh;padding:1.2vh 2.5vw}
+.reveal .clue.n1{font-size:11vh}.reveal .clue.n2{font-size:10vh}.reveal .clue.n3{font-size:8.5vh}.reveal .clue.stack{font-size:5.6vh}
+.board{display:grid;gap:1vh;align-content:center}
+#game .board button{aspect-ratio:1;padding:0;font-size:min(2.8vh,2vw);font-weight:700;font-variant-numeric:tabular-nums;border-color:rgba(255,248,236,.28);color:rgba(255,248,236,.5)}
+#game .board button:disabled{opacity:.8}
+#game .board button.on{background:var(--gold);border-color:var(--gold);color:#1d1d1f;opacity:1}
+#game .board button.cur{box-shadow:0 0 0 .6vh var(--acc)}
+.ctl{display:flex;flex-wrap:wrap;gap:1.5vh 1.5vw;align-items:center;padding:2vh 3vw;background:var(--panel)}
+#game .ctl .primary{background:var(--acc);border-color:var(--acc);color:var(--acct);font-size:2.8vh;font-weight:800;padding:1.6vh 3.2vw}
+#game .ctl .gold{background:var(--gold);border-color:var(--gold);color:#1d1d1f;font-weight:800}
+.ctl .sp{margin-left:auto}
+dialog{border:0;border-radius:16px;padding:28px;width:min(920px,92vw);color:#1d1d1f;font-family:inherit}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h2{margin:0 0 12px;font-size:28px}
+dialog label{display:flex;gap:10px;align-items:center;font-size:18px;margin-bottom:14px}
+dialog select{font:inherit;padding:6px 10px}
+.chk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.chk div{border:2px solid #ccc;border-radius:10px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;font-weight:700}
+.chk .ok{border-color:#1E7B46;background:#ECF8F0;color:#14522F}
+.chk .no{border-color:#B42318;background:#FDEEEC;color:#8C1B12}
+.chk .clue.n1,.chk .clue.n2{font-size:40px}.chk .clue.n3{font-size:30px}.chk .clue.stack{font-size:22px}
+dialog .verdict{font-size:22px;font-weight:800;margin:16px 0}
+dialog .row{display:flex;gap:12px;justify-content:flex-end}
+dialog button{font:inherit;font-weight:700;font-size:17px;padding:10px 18px;border-radius:999px;border:2px solid #1d1d1f;background:#fff;color:#1d1d1f;cursor:pointer}
+dialog button.yes{background:#1d1d1f;color:#fff}
+
+/* xuleta (només per a qui posa la música) */
+#xuleta{min-height:100vh;background:#f6f4ef;padding:16px}
+#xuleta button{font:inherit;font-weight:700;padding:10px 16px;border-radius:999px;border:2px solid #1d1d1f;background:#fff;color:#1d1d1f;cursor:pointer}
+#xuleta button.yes,#xuleta button[aria-pressed="true"]{background:#1d1d1f;color:#fff}
+#xuleta :focus-visible{outline:3px solid #3B3A9A;outline-offset:2px}
+.lock{max-width:420px;margin:10vh auto 0;background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,.12);display:flex;flex-direction:column;gap:10px}
+.lock h1{margin:0;font-size:24px}
+.lock p{margin:0;color:#444}
+.lock label{font-weight:700;margin-top:6px}
+.lock input{font:inherit;font-size:18px;padding:10px 12px;border:2px solid #777;border-radius:10px}
+.lock .err{color:#8C1B12;font-weight:700;min-height:1.3em}
+.lock .row{display:flex;flex-wrap:wrap;gap:10px}
+.xbar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f6f4ef;padding:8px 0;max-width:900px}
+.xbar input{flex:1;min-width:150px;font:inherit;font-size:17px;padding:9px 14px;border:2px solid #777;border-radius:999px}
+#xlist{list-style:none;margin:8px 0 28px;padding:0;max-width:900px}
+#xlist li{display:grid;grid-template-columns:48px 92px 1fr auto;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.xn{font-size:28px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+#xlist .clue.n1,#xlist .clue.n2{font-size:30px}#xlist .clue.n3{font-size:22px}#xlist .clue.stack{font-size:17px}
+.xt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.xt b{font-size:17px}
+.xt small{color:#444;font-size:14px}
+.yt{font-weight:700;color:#1d1d1f;border:2px solid #1d1d1f;border-radius:999px;padding:8px 14px;text-decoration:none;white-space:nowrap}
+#xuleta h2{font-size:20px;margin:0 0 10px}
+#xrep details{background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:8px;max-width:900px}
+#xrep summary{font-weight:700;cursor:pointer}
+#xrep p{margin:8px 0 0;font-size:15px;line-height:1.45}
+@media (max-width:560px){
+  #xlist li{grid-template-columns:40px 1fr;gap:6px 10px}
+  #xlist .clue{grid-column:2;justify-content:flex-start}
+  #xlist .clue.n1,#xlist .clue.n2,#xlist .clue.n3{font-size:22px}
+  .xt,.yt{grid-column:2}
+  .yt{justify-self:start}
+}
+
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .bar{display:none}
+  #game,#xuleta{display:none!important}
+  #sheets{display:block!important}
+  .page{margin:0;box-shadow:none;break-after:page}
+}
+</style>
+</head>
+<body data-view="joc">
+<div id="game" class="g0">
+  <header class="top">
+    <div class="brand">Quina musical de Nadal</div>
+    <div class="tabs" role="group" aria-label="Bingo">
+      <button type="button" id="tab0">Bingo 1 · Nadales</button>
+      <button type="button" id="tab1">Bingo 2 · Èxits</button>
+    </div>
+    <div class="status"><span id="volta"></span><span id="count"></span></div>
+  </header>
+  <main class="main">
+    <section class="stage" aria-live="polite">
+      <div class="ball" id="ball"><span id="num">?</span></div>
+      <div class="reveal" id="reveal"></div>
+    </section>
+    <aside class="board" id="board" aria-label="Números que ja han sortit"></aside>
+  </main>
+  <footer class="ctl">
+    <button type="button" class="primary" id="draw">Treu cançó</button>
+    <button type="button" class="gold" id="quina">Quina!</button>
+    <button type="button" id="next">Passa a la volta següent</button>
+    <button type="button" class="sp" id="reset">Reinicia aquest bingo</button>
+    <button type="button" id="toSheets">Cartrons per imprimir</button>
+    <button type="button" id="toCheat">Xuleta 🔒</button>
+  </footer>
+  <dialog id="dlg">
+    <h2>Quina! Comprovem el cartró</h2>
+    <label>De qui és el cartró? <select id="who"></select></label>
+    <div class="chk" id="chk"></div>
+    <p class="verdict" id="verdict"></p>
+    <div class="row">
+      <button type="button" id="dlgNo">Seguim jugant</button>
+      <button type="button" class="yes" id="dlgYes">Tenim guanyador!</button>
+    </div>
+  </dialog>
+</div>
+<div id="sheets">
+<div class="bar">
+  <button type="button" id="toGame">← Torna al bingo</button>
+  <button type="button" onclick="window.print()">Imprimeix</button>
+  <span class="hint" id="hint"></span>
+</div>
+<div id="out"></div>
+</div>
+<div id="xuleta">
+  <form class="lock" id="lock">
+    <h1>Xuleta de qui posa la música</h1>
+    <p>Aquí hi ha el títol de totes les cançons. Només per a qui organitza.</p>
+    <label for="pw">Contrasenya</label>
+    <input type="password" id="pw" autocomplete="off" autocapitalize="none" required>
+    <p class="err" id="pwErr" role="alert"></p>
+    <div class="row">
+      <button type="submit" class="yes">Entra</button>
+      <button type="button" id="lockBack">← Torna al bingo</button>
+    </div>
+  </form>
+  <div id="cheat" hidden>
+    <div class="xbar">
+      <button type="button" id="x0">Nadales</button>
+      <button type="button" id="x1">Èxits</button>
+      <input type="search" id="xq" placeholder="Número o títol" aria-label="Cerca per número o títol">
+      <button type="button" id="xLock">Tanca la xuleta</button>
+      <button type="button" id="xBack">← Bingo</button>
+    </div>
+    <ol id="xlist"></ol>
+    <h2>Qui té cada cançó</h2>
+    <div id="xrep"></div>
+  </div>
+</div>
+
+<script>
+/* Qui coneix cada cançó: P petit (5) · N nens (10) · T adolescent (14) · J joves (30) · M pares (40) · A avis (70)
+   [títol, artista, emoji, explicació de l'emoji, grups, pista de la volta 2] */
+const NADAL = [
+  ["Quan somrius", "Josep Thió", ["😁","❤️"], "Somriure + cor («és Nadal al meu cor»)", "NTJMA", "Algú riu i el cor se li omple"],
+  ["Per nosaltres i els de dalt", "Joan Dausà", ["🥂","☝️"], "Un brindis per nosaltres + els de dalt", "TJM", "Un brindis mirant cap amunt"],
+  ["Aquí és Nadal i estic content", "La Pegatina", "STICKER", "Un adhesiu = una pegatina", "JM", "S'enganxa a les carpetes"],
+  ["All I Want for Christmas Is You", "Mariah Carey", ["🎁","🫵"], "L'únic regal que vull ets tu", "NTJM", "El millor regal ets tu"],
+  ["Jingle Bells", "Popular", ["🛷","🔔"], "Trineu i cascavells", "PNTJMA", "Llisca per la neu i dringa"],
+  ["We Wish You a Merry Christmas", "Popular", ["🌠","🎄"], "Un desig (estel fugaç) de bon Nadal", "PNTJMA", "Demana un desig sota l'arbre"],
+  ["Feliz Navidad", "José Feliciano", ["🥳","🎄"], "Feliç + Nadal", "PNTJMA", "Festa grossa al costat de l'arbre"],
+  ["Los peces en el río", "Popular", ["🐟","🥤"], "Els peixos beuen i beuen", "PNTJMA", "Neda i té molta set"],
+  ["Campana sobre campana", "Popular", ["STACK","🔔","🔔"], "Una campana sobre una altra", "PNTJMA", "En sona una, i una altra a sobre"],
+  ["El burrito sabanero", "Popular", ["🫏"], "Un ruquet", "PNTJMA", "Té les orelles llargues i va cap a Betlem"],
+  ["Fum, fum, fum", "Popular", ["💨","💨","💨"], "Fum, tres vegades", "PNTJMA", "Surt de la xemeneia, tres cops"],
+  ["Last Christmas", "Wham!", ["⏪","🎄"], "El Nadal passat (enrere)", "TJM", "Tirem enrere fins al Nadal de l'any passat"],
+  ["El tamborilero", "Raphael", ["🥁","👦"], "El nen del timbal", "JMA", "Un nen que fa rom-pom-pom"],
+  ["Santa Claus Is Comin' to Town", "Popular", ["🎅","🏙️"], "El Pare Noel arriba a la ciutat", "NTJM", "L'home de la barba blanca arriba a la ciutat"],
+  ["Rudolph the Red-Nosed Reindeer", "Popular", ["🦌","🔴"], "El ren del nas vermell", "PNTJM", "Té banyes i el nas li fa llum"],
+  ["Noche de paz / Santa nit", "Popular", ["🌙","🕊️"], "Nit + pau", "PNTJMA", "És fosc, tot dorm i tot és calma"],
+  ["Caga tió", "Popular", ["🪵","💩"], "El tió fent la seva feina", "PNTJMA", "Li piquem amb un bastó i fa regals"],
+  ["Ara ve Nadal", "Popular", ["🐓","🍽️"], "«Matarem el gall»", "PNTJMA", "Pobre gall, acabarà a taula"],
+  ["Let It Snow", "Popular", ["🌨️","☃️"], "Que nevi", "TJMA", "Fora fa fred i cauen flocs"],
+  ["El dimoni escuat", "Popular", ["😈","✂️"], "Un dimoni sense cua", "PNTJMA", "Té banyes però li falta la cua"],
+  ["Bon Nadal (La guerra ha acabat)", "Miki Núñez i Escolania de Montserrat", ["☮️","🎄"], "S'ha acabat la guerra: pau + Nadal", "NTJMA", "S'ha acabat la guerra: pau sota l'arbre"],
+  ["El rabadà", "Popular", ["🐑","🥱"], "El pastor mandrós: «jo no hi vull anar»", "PNTJMA", "Un pastor amb molta son que no vol anar enlloc"],
+  ["El noi de la mare", "Popular", ["👶","🍇"], "Què li darem? Panses i figues", "PNTJMA", "Què li darem al nadó? Fruita dolça"],
+  ["Ya vienen los Reyes Magos", "Popular", ["👑","🐫"], "Els Reis i els camells", "PNTJMA", "Vénen d'Orient amb corona i gep"]
+];
+const EXITS = [
+  ["La Graciosa", "Quevedo i Elvis Crespo", ["😂"], "Una cara rient: «la graciosa»", "PNTJM", "Plora de tant riure"],
+  ["Waka Waka", "Shakira", ["⚽","🌍"], "La cançó del Mundial de Sud-àfrica", "PNTJMA", "Una pilota que va fer la volta al món"],
+  ["Macarena", "Los del Río", ["🙆‍♀️","💃"], "El ball de les mans", "PNTJMA", "Mans al cap i a ballar"],
+  ["Despacito", "Luis Fonsi", ["🐌"], "A poc a poc", "PNTJMA", "Va molt a poc a poc, amb la casa a sobre"],
+  ["Yellow Submarine", "The Beatles", ["🟡","🤿"], "Groc + sota l'aigua", "PNTJMA", "És de color groc i va sota l'aigua"],
+  ["We Are the Champions", "Queen", ["🏆","👑"], "Campions + Queen (reina)", "NTJMA", "La copa dels campions i una corona"],
+  ["Eye of the Tiger", "Survivor", ["👁️","🐯"], "L'ull del tigre", "TJMA", "Et mira un felí amb ratlles"],
+  ["Boig per tu", "Sau", ["🤪","🫵"], "Boig + tu", "TJMA", "Ha perdut el cap, i és per culpa teva"],
+  ["L'Empordà", "Sopa de Cabra", ["🍲","🐐"], "El grup: sopa + cabra", "JMA", "Un plat calent i un animal amb banyes"],
+  ["Bon dia", "Els Pets", ["☀️","👋"], "Surt el sol i saludem", "PNTJM", "Surt el sol i algú et saluda"],
+  ["La gent que estimo", "Oques Grasses", ["🪿","❤️"], "Una oca (el grup) + estimar", "PNTJM", "Una au ben grassa i molt d'amor"],
+  ["Baby Shark", "Pinkfong", ["👶","🦈"], "Tauró bebè", "PNTJM", "Un nadó amb moltes dents"],
+  ["Let It Go / ¡Suéltalo!", "Frozen", ["❄️","👸"], "La reina del gel", "PNTJM", "Una princesa a qui el fred no molesta"],
+  ["Mediterráneo", "Joan Manuel Serrat", ["🌊","⛵"], "El mar", "JMA", "Onades i una barca"],
+  ["Un beso y una flor", "Nino Bravo", ["💋","🌹"], "Un petó i una flor", "JMA", "Uns llavis i una rosa per dir adeu"],
+  ["Bola de Drac (sintonia)", "Sèrie de TV", ["🐉","🟠"], "Drac + bola", "NJM", "Un animal que treu foc i una bola taronja"],
+  ["Espresso", "Sabrina Carpenter", ["☕"], "Un cafè", "NTJ", "Curt, negre i et desperta"],
+  ["Potra salvaje", "Isabel Aaiún", ["🐎","⚡"], "Una euga desbocada", "PNTJMA", "Galopa lliure i ràpida com un llamp"],
+  ["Hakuna Matata", "El Rei Lleó", ["🦁","🐗"], "En Simba i en Pumba", "PNTJMA", "El rei de la selva i el seu amic senglar"],
+  ["Paquito el Chocolatero", "Pasdoble", ["🍫","🎺"], "Xocolata + banda de música", "PNTJMA", "Una cosa dolça i un instrument de banda"],
+  ["NUEVAYoL", "Bad Bunny", ["🐰","🗽"], "Conill (Bunny) + Nova York", "NTJ", "Un conill de visita als gratacels"],
+  ["Mediterrània", "La Fúmiga", ["🏖️","🎉"], "Platja + festa", "NTJM", "Para-sol, sorra i festa"],
+  ["Stranger Things (sintonia)", "Sèrie de TV", ["🚲","🙃"], "Nens amb bici + el món del revés", "NTJM", "Pedala cap al món del revés"],
+  ["Se fue", "Laura Pausini", ["🚶‍♀️","🚪"], "Se'n va anar", "JMA", "Va agafar la porta i se'n va anar"],
+  ["Eres tú", "Mocedades", ["⛲","🔥"], "L'aigua de la font, el foc de la foguera", "MA", "Aigua que raja i foc que crema"],
+  ["L'estaca", "Lluís Llach", ["🪵","⛓️"], "Tots lligats a l'estaca", "TJMA", "Un tronc i unes cadenes: si estirem fort, caurà"],
+  ["Bailar pegados", "Sergio Dalma", ["🕺","🧲"], "Ballar enganxats com un imant", "JMA", "Balla tan enganxat que sembla un imant"],
+  ["Merlí (sintonia)", "El vol del borinot", ["🧙‍♂️","🏫"], "El mag Merlí + l'institut", "TJM", "Un mag que fa classe"],
+  ["Shin Chan (sintonia)", "Sèrie de TV", ["🍑","🖍️"], "El ball del cul + llapis de colors", "PNTJM", "Un nen entremaliat que ensenya el cul"],
+  ["Doraemon (sintonia)", "Sèrie de TV", ["🐱","🚀"], "El gat còsmic", "PNTJM", "Un gat que ve del futur"],
+  ["La Patrulla Canina (sintonia)", "Sèrie de TV", ["🐶","🚓"], "Gossos + patrulla", "PNTM", "Cadells al rescat"],
+  ["Peppa Pig (sintonia)", "Sèrie de TV", ["🐷","💦"], "Una porqueta saltant als bassals", "PNTJM", "Salta als bassals de fang"],
+  ["Pokémon (sintonia)", "Sèrie de TV", ["🐭","⚡"], "En Pikachu: ratolí elèctric", "NTJM", "Un ratolí groc que fa rampa"],
+  ["En Joan petit quan balla", "Popular", ["☝️","🦶"], "Balla amb el dit, balla amb el peu", "PNTJMA", "Balla amb el dit, balla amb el peu"],
+  ["El gegant del pi", "Popular", ["🧌","🌲"], "Un gegant + un pi", "PNTJMA", "És molt alt i balla pel camí amb un arbre"],
+  ["Y.M.C.A.", "Village People", ["👮","👷","🤠"], "El policia, l'obrer i el vaquer", "NTJMA", "Un policia, un obrer i un vaquer ballen junts"],
+  ["Resistiré", "Dúo Dinámico", ["💪","🏠"], "Aguantar a casa: la cançó del confinament", "NTJMA", "Força i a casa: la cantàvem al balcó"],
+  ["Como Camarón", "Estopa", ["🦐"], "Camarón = gamba", "JM", "Marisc petit i rosat"],
+  ["Les Tres Bessones (sintonia)", "Sèrie de TV", ["👧","👧","👧"], "Tres germanes iguals", "JM", "Tres nenes idèntiques"],
+  ["Sarà perché ti amo", "Ricchi e Poveri", ["🤑","🥺"], "El grup: rics i pobres", "JMA", "Uns tenen molts diners i els altres no"],
+  ["Bzrp Music Sessions #53", "Shakira i Bizarrap", ["⌚","🚗"], "Un Casio i un Twingo", "NTJM", "Un rellotge barat i un cotxe petit"]
+];
+const ROUNDS = [
+  {cls:"r1", k:"k1", name:"Bingo 1 · Nadales", short:"Nadales", songs:NADAL, seed:119},
+  {cls:"r2", k:"k2", name:"Bingo 2 · Èxits de sempre", short:"Èxits", songs:EXITS, seed:23}
+];
+/* Número de cada cançó = posició per ordre alfabètic. Només el coneix qui posa la música. */
+ROUNDS.forEach(r => {
+  r.order = r.songs.map((_, i) => i).sort((a, b) => r.songs[a][0].localeCompare(r.songs[b][0], "ca"));
+  r.num = [];
+  r.order.forEach((i, k) => { r.num[i] = k + 1; });
+});
+/* Un cartró per persona: [grup, etiqueta] */
+const PEOPLE = [
+  ["P","Petit/a · 5 anys"],
+  ["N","Nen/a · 10 anys (A)"], ["N","Nen/a · 10 anys (B)"],
+  ["T","Adolescent · 14 anys"],
+  ["J","Jove · 30 anys (A)"], ["J","Jove · 30 anys (B)"],
+  ["M","Pare/mare (A)"], ["M","Pare/mare (B)"], ["M","Pare/mare (C)"], ["M","Pare/mare (D)"],
+  ["A","Avi/àvia (A)"], ["A","Avi/àvia (B)"]
+];
+const PER_CARD = 12, PER_TIER = 4;
+
+const STICKER = '<svg viewBox="0 0 100 100" role="img" aria-label="Adhesiu">'
+  + '<path d="M26 12H74a14 14 0 0 1 14 14V60L60 88H26a14 14 0 0 1-14-14V26a14 14 0 0 1 14-14Z" fill="#fff" stroke="#9a9a9a" stroke-width="1.5"/>'
+  + '<path d="M28 18H72a10 10 0 0 1 10 10V58L58 82H28a10 10 0 0 1-10-10V28a10 10 0 0 1 10-10Z" fill="#E63946"/>'
+  + '<path d="M88 60 60 88V72a12 12 0 0 1 12-12Z" fill="#f3c9cc" stroke="#9a9a9a" stroke-width="1.5" stroke-linejoin="round"/>'
+  + '<path d="m46 30 5.3 10.7 11.8 1.7-8.5 8.3 2 11.8L46 57l-10.6 5.5 2-11.8-8.5-8.3 11.8-1.7Z" fill="#fff"/>'
+  + '</svg>';
+
+function span(e) { return (e === "💨" ? '<span class="dk">' : "<span>") + e + "</span>"; }
+function clue(c) {
+  const s = "";
+  if (c === "STICKER") return '<span class="clue n1' + s + '">' + STICKER + '</span>';
+  if (c[0] === "STACK") return '<span class="clue stack' + s + '">' + c.slice(1).map(span).join("") + "</span>";
+  return '<span class="clue n' + c.length + s + '">' + c.map(span).join("") + "</span>";
+}
+
+function rng(seed) {
+  return function () {
+    seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function shuffle(a, r) {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+/* Tipus de cançó segons quants grups la coneixen: 0 = famosa (tots), 1 = compartida (4-5 grups), 2 = pròpia (fins a 3). */
+function tier(song) { const g = song[4].length; return g >= 6 ? 0 : g >= 4 ? 1 : 2; }
+/* Cada persona rep 12 cançons que coneix el seu grup: fins a 4 de famoses, 4 de compartides i 4 de pròpies
+   (menys si el seu grup en té poques d'aquell tipus, perquè els cartrons no surtin calcats) i la resta de les que coneix. Dins de cada tipus es trien primer les que surten a menys cartrons. */
+function makeCards(songs, seed) {
+  const r = rng(seed), count = Array(songs.length).fill(0), cards = Array(PEOPLE.length), seen = new Set();
+  const known = PEOPLE.map(p => songs.map((s, i) => s[4].includes(p[0]) ? i : -1).filter(i => i >= 0));
+  const order = PEOPLE.map((_, i) => i).sort((a, b) => known[a].length - known[b].length);
+  const byCount = (a, b) => count[a] - count[b];
+  for (const p of order) {
+    for (let tries = 0; ; tries++) {
+      const pool = shuffle([...known[p]], r);
+      if (tries < 30) pool.sort(byCount);
+      let idx = [];
+      for (let t = 0; t < 3; t++) {
+        const tp = pool.filter(i => tier(songs[i]) === t);
+        idx = idx.concat(tp.slice(0, Math.min(PER_TIER, Math.ceil(tp.length / 2))));
+      }
+      idx = idx.concat(pool.filter(i => !idx.includes(i))).slice(0, PER_CARD);
+      const key = [...idx].sort((a, b) => a - b).join(",");
+      if (seen.has(key)) continue;
+      seen.add(key);
+      idx.forEach(i => count[i]++);
+      cards[p] = shuffle(idx, r);
+      break;
+    }
+  }
+  return cards;
+}
+
+function cardHTML(round, card, p) {
+  return '<section class="card ' + round.cls + '"><header><div><h2>Quina musical de Nadal</h2><div class="sub">' + round.name
+    + '</div></div><div class="meta"><b>' + PEOPLE[p][1] + '</b> · Nom:<span class="line"></span></div></header><div class="grid">'
+    + card.map(i => '<div class="cell">' + clue(round.songs[i][2]) + "</div>").join("") + "</div></section>";
+}
+const cards = ROUNDS.map(r => makeCards(r.songs, r.seed));
+window.__cards = cards;
+let html = "";
+for (let p = 0; p < PEOPLE.length; p++) {
+  html += '<div class="page">' + cardHTML(ROUNDS[0], cards[0][p], p)
+    + '<div class="cut">✂ retalla o plega per aquí</div>'
+    + cardHTML(ROUNDS[1], cards[1][p], p) + "</div>";
+}
+document.getElementById("out").innerHTML = html;
+document.getElementById("hint").textContent = "A4 vertical · escala 100% · sense marges · 12 fulls, un per jugador";
+
+/* ---------- Bingo virtual ---------- */
+const KEY = "quina-musical-v1";
+const VOLTES = ["Volta 1 · només música", "Volta 2 · música + pista", "Volta 3 · música + pista + emoji"];
+const fresh = () => ({volta: 1, drawn: [], ever: [], cur: null, winner: null});
+let G = {round: 0, st: [fresh(), fresh()]};
+try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved && saved.st && saved.st.length === 2) G = saved; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(G)); } catch (e) {} };
+const $ = id => document.getElementById(id);
+let spinning = false;
+
+function songOf(num) { const r = ROUNDS[G.round]; return r.songs[r.order[num - 1]]; }
+function render() {
+  const r = ROUNDS[G.round], st = G.st[G.round], n = r.songs.length, done = st.drawn.length === n;
+  $("game").className = "g" + G.round;
+  $("tab0").setAttribute("aria-pressed", G.round === 0);
+  $("tab1").setAttribute("aria-pressed", G.round === 1);
+  $("volta").textContent = VOLTES[st.volta - 1];
+  $("count").textContent = st.drawn.length + " de " + n;
+  if (!spinning) $("num").textContent = st.cur || "?";
+  let rev = "";
+  if (st.winner) rev += '<div class="win">🎉 Quina! Ha guanyat: ' + st.winner + "</div>";
+  if (st.cur && !spinning) {
+    const s = songOf(st.cur);
+    if (st.volta === 1) rev += '<div class="mode">🎵 Escolta bé: només música</div>';
+    if (st.volta >= 2) rev += '<div class="hintline">' + s[5] + "</div>";
+    if (st.volta === 3) rev += '<div class="emo">' + clue(s[2]) + "</div>";
+  } else if (!st.cur && !spinning && !st.winner) {
+    rev += '<div class="mode">' + (done ? "" : "Prem «Treu cançó» per començar") + "</div>";
+  }
+  $("reveal").innerHTML = rev;
+  const board = $("board");
+  board.style.gridTemplateColumns = "repeat(" + (n > 30 ? 7 : 6) + ",1fr)";
+  board.innerHTML = Array.from({length: n}, (_, k) => {
+    const num = k + 1, on = st.drawn.includes(num);
+    return '<button type="button" data-n="' + num + '" class="' + (on ? "on" : "") + (st.cur === num ? " cur" : "") + '"'
+      + (on ? ' aria-label="Torna a ensenyar el ' + num + '"' : " disabled") + ">" + num + "</button>";
+  }).join("");
+  const draw = $("draw");
+  draw.disabled = spinning || (done && st.volta === 3);
+  draw.textContent = !done ? "Treu cançó" : st.volta < 3 ? "Comença la volta " + (st.volta + 1) : "No queden cançons";
+  $("next").hidden = st.volta === 3 || done;
+  $("next").disabled = spinning;
+}
+function nextVolta() {
+  const st = G.st[G.round];
+  if (st.volta >= 3) return;
+  st.volta++; st.drawn = []; st.cur = null;
+  save(); render();
+}
+function draw() {
+  if (spinning) return;
+  const r = ROUNDS[G.round], st = G.st[G.round], n = r.songs.length;
+  const left = Array.from({length: n}, (_, k) => k + 1).filter(x => !st.drawn.includes(x));
+  if (!left.length) { nextVolta(); return; }
+  const pick = left[Math.floor(Math.random() * left.length)];
+  const land = () => {
+    spinning = false;
+    st.cur = pick; st.drawn.push(pick);
+    if (!st.ever.includes(pick)) st.ever.push(pick);
+    save(); render();
+    const ball = $("ball"); ball.classList.remove("spin"); ball.classList.add("pop");
+    setTimeout(() => ball.classList.remove("pop"), 500);
+  };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || left.length === 1) { land(); return; }
+  spinning = true; st.cur = null; render();
+  $("ball").classList.add("spin");
+  let t = 0, delay = 55;
+  (function tick() {
+    $("num").textContent = left[Math.floor(Math.random() * left.length)];
+    t += delay; delay *= 1.11;
+    if (t < 2300) setTimeout(tick, delay); else land();
+  })();
+}
+function check() {
+  const r = ROUNDS[G.round], st = G.st[G.round], card = cards[G.round][+$("who").value];
+  let missing = 0;
+  $("chk").innerHTML = card.map(i => {
+    const ok = st.ever.includes(r.num[i]);
+    if (!ok) missing++;
+    return '<div class="' + (ok ? "ok" : "no") + '">' + clue(r.songs[i][2]) + "<span>" + (ok ? "✓ Ha sonat" : "✗ No ha sonat") + "</span></div>";
+  }).join("");
+  $("verdict").textContent = missing ? "Encara no és quina: falten " + missing + " cançons per sonar." : "Quina vàlida: totes les seves cançons han sonat.";
+  $("dlgYes").disabled = missing > 0;
+}
+
+$("who").innerHTML = PEOPLE.map((p, i) => '<option value="' + i + '">' + p[1] + "</option>").join("");
+$("who").addEventListener("change", check);
+$("draw").addEventListener("click", draw);
+$("next").addEventListener("click", () => { if (confirm("Passar a la volta següent sense acabar aquesta?")) nextVolta(); });
+$("reset").addEventListener("click", () => { if (confirm("Tornar a començar aquest bingo des de la volta 1?")) { G.st[G.round] = fresh(); save(); render(); } });
+$("tab0").addEventListener("click", () => { if (!spinning) { G.round = 0; save(); render(); } });
+$("tab1").addEventListener("click", () => { if (!spinning) { G.round = 1; save(); render(); } });
+$("board").addEventListener("click", e => {
+  const b = e.target.closest("button[data-n]");
+  if (!b || spinning) return;
+  G.st[G.round].cur = +b.dataset.n; save(); render();
+});
+$("quina").addEventListener("click", () => { if (!spinning) { check(); $("dlg").showModal(); } });
+$("dlgNo").addEventListener("click", () => $("dlg").close());
+$("dlgYes").addEventListener("click", () => { G.st[G.round].winner = PEOPLE[+$("who").value][1]; save(); $("dlg").close(); render(); });
+
+/* ---------- Xuleta amb contrasenya ---------- */
+/* La contrasenya no és al codi: només la seva empremta. Per canviar-la, obre la consola del navegador,
+   executa quinaHash("la nova contrasenya") i enganxa el resultat a PW_HASH. */
+const PW_SALT = "f32c98bcff834c87", PW_HASH = "e9a9d3bda30d8d3abc41e3b5f3bd27b813318e1c218dc4c1f689bb039b6c844d";
+function sha256(str) {
+  const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+  const frac = x => ((x - Math.floor(x)) * 4294967296) | 0;
+  const K = [], H = [];
+  for (let c = 2, n = 0; n < 64; c++) {
+    let prime = true;
+    for (let d = 2; d * d <= c; d++) if (c % d === 0) { prime = false; break; }
+    if (prime) { if (n < 8) H[n] = frac(Math.sqrt(c)); K[n++] = frac(Math.cbrt(c)); }
+  }
+  const b = Array.from(new TextEncoder().encode(str)), bits = b.length * 8;
+  b.push(0x80);
+  while (b.length % 64 !== 56) b.push(0);
+  b.push(0, 0, 0, 0, (bits >>> 24) & 255, (bits >>> 16) & 255, (bits >>> 8) & 255, bits & 255);
+  const w = new Array(64);
+  for (let o = 0; o < b.length; o += 64) {
+    for (let i = 0; i < 16; i++) w[i] = (b[o + 4 * i] << 24) | (b[o + 4 * i + 1] << 16) | (b[o + 4 * i + 2] << 8) | b[o + 4 * i + 3];
+    for (let i = 16; i < 64; i++) {
+      const x = w[i - 15], y = w[i - 2];
+      w[i] = (w[i - 16] + (rotr(x, 7) ^ rotr(x, 18) ^ (x >>> 3)) + w[i - 7] + (rotr(y, 17) ^ rotr(y, 19) ^ (y >>> 10))) | 0;
+    }
+    let [a, c, d, e, f, g, h, k] = H;
+    for (let i = 0; i < 64; i++) {
+      const t1 = (k + (rotr(f, 6) ^ rotr(f, 11) ^ rotr(f, 25)) + ((f & g) ^ (~f & h)) + K[i] + w[i]) | 0;
+      const t2 = ((rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) + ((a & c) ^ (a & d) ^ (c & d))) | 0;
+      k = h; h = g; g = f; f = (e + t1) | 0; e = d; d = c; c = a; a = (t1 + t2) | 0;
+    }
+    [a, c, d, e, f, g, h, k].forEach((v, i) => { H[i] = (H[i] + v) | 0; });
+  }
+  return H.map(v => (v >>> 0).toString(16).padStart(8, "0")).join("");
+}
+window.quinaHash = pw => sha256(PW_SALT + ":" + pw.trim().toLowerCase());
+const UNLOCK = "quina-xuleta";
+let xr = 0;
+const esc = t => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+function ytQuery(s, k) {
+  const extra = s[1] === "Popular" ? (k === 0 ? "nadala" : "cançó") : s[1] === "Sèrie de TV" ? "" : s[1];
+  return "https://www.youtube.com/results?search_query=" + encodeURIComponent((s[0] + " " + extra).trim());
+}
+function renderCheat() {
+  const r = ROUNDS[xr];
+  $("x0").setAttribute("aria-pressed", xr === 0);
+  $("x1").setAttribute("aria-pressed", xr === 1);
+  $("xlist").innerHTML = r.order.map(i => {
+    const s = r.songs[i], num = r.num[i];
+    return '<li data-n="' + num + '" data-k="' + esc((s[0] + " " + s[1]).toLowerCase()) + '"><span class="xn">' + num + "</span>" + clue(s[2])
+      + '<span class="xt"><b>' + s[0] + "</b><small>" + s[1] + "</small><small>Pista: " + s[5] + "</small></span>"
+      + '<a class="yt" target="_blank" rel="noopener" href="' + ytQuery(s, xr) + '">YouTube</a></li>';
+  }).join("");
+  $("xrep").innerHTML = PEOPLE.map((p, i) => "<details><summary>" + p[1] + "</summary>"
+    + ROUNDS.map((rr, k) => "<p><b>" + rr.short + ":</b> " + cards[k][i].map(x => rr.num[x]).sort((a, b) => a - b)
+      .map(n => n + " " + rr.songs[rr.order[n - 1]][0]).join(" · ") + "</p>").join("") + "</details>").join("");
+  filterCheat();
+}
+function filterCheat() {
+  const q = $("xq").value.trim().toLowerCase();
+  document.querySelectorAll("#xlist li").forEach(li => {
+    li.hidden = !!q && !(/^\d+$/.test(q) ? li.dataset.n.startsWith(q) : li.dataset.k.includes(q));
+  });
+}
+function isUnlocked() { try { return sessionStorage.getItem(UNLOCK) === "1"; } catch (e) { return false; } }
+function showCheat(open) {
+  $("lock").hidden = open;
+  $("cheat").hidden = !open;
+  if (open) renderCheat(); else { $("xlist").innerHTML = ""; $("xrep").innerHTML = ""; }
+}
+function setView(v) {
+  document.body.dataset.view = v;
+  if (v === "xuleta") { xr = G.round; showCheat(isUnlocked()); if (!isUnlocked()) $("pw").focus(); }
+  scrollTo(0, 0);
+}
+$("lock").addEventListener("submit", e => {
+  e.preventDefault();
+  if (window.quinaHash($("pw").value) === PW_HASH) {
+    try { sessionStorage.setItem(UNLOCK, "1"); } catch (err) {}
+    $("pw").value = ""; $("pwErr").textContent = "";
+    showCheat(true);
+  } else {
+    $("pwErr").textContent = "Contrasenya incorrecta.";
+    $("pw").select();
+  }
+});
+$("xLock").addEventListener("click", () => { try { sessionStorage.removeItem(UNLOCK); } catch (err) {} showCheat(false); });
+$("x0").addEventListener("click", () => { xr = 0; renderCheat(); });
+$("x1").addEventListener("click", () => { xr = 1; renderCheat(); });
+$("xq").addEventListener("input", filterCheat);
+$("xBack").addEventListener("click", () => setView("joc"));
+$("lockBack").addEventListener("click", () => setView("joc"));
+$("toCheat").addEventListener("click", () => setView("xuleta"));
+$("toSheets").addEventListener("click", () => setView("fulls"));
+$("toGame").addEventListener("click", () => setView("joc"));
+render();
+if (location.hash === "#xuleta") setView("xuleta");
+</script>
+</body>
+</html>
