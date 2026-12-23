@@ -457,12 +457,13 @@ function tone(freq, dur, type, gain, when) {
   } catch (e) {}
 }
 const chime = notes => notes.forEach((f, i) => tone(f, 0.7, "sine", 0.16, i * 0.11));
-function runDrum(nums, ms, done) {
+function runDrum(nums, pick, ms, done) {
   const cv = $("drum"), ctx = cv.getContext("2d"), dpr = window.devicePixelRatio || 1;
   const size = cv.clientWidth || 300, R = size / 2, r = R * 0.135, lim = R * 0.93 - r;
   cv.width = cv.height = Math.round(size * dpr);
   const ring = getComputedStyle($("game")).getPropertyValue("--ring").trim() || "#F4C95D";
-  const pool = shuffle([...nums], Math.random);
+  /* La bola que sortirà sempre és dins del bombo, encara que no hi càpiguen totes. */
+  const pool = [pick].concat(shuffle(nums.filter(x => x !== pick), Math.random));
   const balls = Array.from({length: Math.min(pool.length, 24)}, (_, i) => {
     const a = Math.random() * 6.283, d = Math.random() * lim * 0.9;
     return {x: R + Math.cos(a) * d, y: R + Math.sin(a) * d, vx: (Math.random() - .5) * R * 6, vy: (Math.random() - .5) * R * 6,
@@ -570,7 +571,7 @@ function draw() {
   spinning = true; st.cur = null; render();
   $("ball").classList.add("hide");
   $("drum").hidden = false;
-  runDrum(left, 3200, () => {
+  runDrum(left, pick, 3200, () => {
     $("drum").hidden = true;
     land();
     confetti(90);
@@ -585,7 +586,8 @@ function check() {
     if (!ok) missing++;
     return '<div class="' + (ok ? "ok" : "no") + '">' + clue(r.songs[i][2]) + "<span>" + (ok ? "✓ Ha sonat" : "✗ No ha sonat") + "</span></div>";
   }).join("");
-  $("verdict").textContent = missing ? "Encara no és quina: falten " + missing + " cançons per sonar." : "Quina vàlida: totes les seves cançons han sonat.";
+  $("verdict").textContent = !missing ? "Quina vàlida: totes les seves cançons han sonat."
+    : missing === 1 ? "Encara no és quina: falta 1 cançó per sonar." : "Encara no és quina: falten " + missing + " cançons per sonar.";
   $("dlgYes").disabled = missing > 0;
 }
 
