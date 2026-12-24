@@ -1,0 +1,352 @@
+MÚSICA DE LA QUINA
+==================
+
+Aquesta carpeta no es puja a GitHub. Hi va un fitxer per cançó, amb el nom que hi ha a l'esquerra.
+També valen .m4a, .mp4, .webm, .ogg i .wav en lloc de .mp3.
+Si una cançó no té fitxer, el bingo funciona igual i aquella cançó es posa a mà.
+
+Els fitxers nadal-NN.mp3 i exits-NN.mp3 són els que fa servir el bingo. Els que vas baixar són a la carpeta originals.
+«Comença al» és el punt on sona cada cançó al bingo; es canvia des de la xuleta, amb el botó «🎵 Ajusta».
+
+BINGO 1 · NADALES
+
+nadal-01.mp3 | All I Want for Christmas Is You | Mariah Carey
+    Vídeo:   https://www.youtube.com/watch?v=yXQViqx6GMY
+             «Mariah Carey - All I Want For Christmas Is You (Official Video)» · Mariah Carey · 3:55
+    Comença al: 0:50
+
+nadal-02.mp3 | Aquí és Nadal i estic content | La Pegatina
+    Vídeo:   https://www.youtube.com/watch?v=3LSA4xXWcUM
+             «Aquí és nadal i estic content! - La Pegatina (videoclip oficial)» · La Pegatina · 2:53
+    Comença al: 0:03
+
+nadal-03.mp3 | Ara ve Nadal | Popular
+    Vídeo:   https://www.youtube.com/watch?v=DYbu-MFx4uw
+             «Ara Ve Nadal» · KZoo Music · 1:09
+    Comença al: 0:00
+
+nadal-04.mp3 | Bon Nadal (La guerra ha acabat) | Miki Núñez i Escolania de Montserrat
+    Vídeo:   https://www.youtube.com/watch?v=vwulkZYlI1U
+             «Miki Núñez, Escolania de Montserrat - Bon Nadal (La guerra ha acabat) (Official)» · Miki Nuñez · 2:48
+    Comença al: 0:21
+
+nadal-05.mp3 | Caga tió | Popular
+    Vídeo:   https://www.youtube.com/watch?v=Sm-R8ntj8yE
+             «Caga, tió - Fa La La» · SX3 · 1:10
+    Comença al: 0:00
+
+nadal-06.mp3 | Campana sobre campana | Popular
+    Vídeo:   https://www.youtube.com/watch?v=IhO3Y1unYGE
+             «Campana Sobre Campana, Villancico Animado - Mundo Canticuentos» · Mundo Canticuentos · 2:48
+    Comença al: 0:05
+
+nadal-07.mp3 | El burrito sabanero | Popular
+    Vídeo:   https://www.youtube.com/watch?v=lJawRaON8h0
+             «Mi Burrito Sabanero, Juana, Villancico Animado - Mundo Canticuentos» · Mundo Canticuentos · 3:13
+    Comença al: 0:09
+
+nadal-08.mp3 | El dimoni escuat | Popular
+    Vídeo:   https://www.youtube.com/watch?v=c98rN8n2PK8
+             «El dimoni escuat» · mercè minguell · 2:12
+    Comença al: 0:14
+
+nadal-09.mp3 | El noi de la mare | Popular
+    Vídeo:   https://www.youtube.com/watch?v=A0fMHcwZggA
+             «EL NOI DE LA MARE | Cançons de Nadal | Nadales per a nens | Nadales infantils divertides en Català» · Contes i Cançóns Infantils - En Català · 1:50
+    Comença al: 0:07
+
+nadal-10.mp3 | El rabadà | Popular
+    Vídeo:   https://www.youtube.com/watch?v=zNDMCqOUzoI
+             «EL RABADÀ - Nadala 🎄 ♪♫♬» · brisarecords · 2:05
+    Comença al: 0:09
+
+nadal-11.mp3 | El tamborilero | Raphael
+    Vídeo:   https://www.youtube.com/watch?v=sIjRW60Fqyc
+             «Raphael- EL TAMBORILERO» · RAPHAEL · 3:02
+    Comença al: 0:17
+
+nadal-12.mp3 | Feliz Navidad | José Feliciano
+    Vídeo:   https://www.youtube.com/watch?v=N8NcQzMQN_U
+             «José Feliciano - Feliz Navidad (Official Audio)» · José Feliciano · 3:04
+    Comença al: 0:10
+
+nadal-13.mp3 | Fum, fum, fum | Popular
+    Vídeo:   https://www.youtube.com/watch?v=tryejKXDfME
+             «FUM FUM FUM | A vint-i-cinc de desembre | Canço de Nadal 2020» · Contes i Cançóns Infantils - En Català · 1:45
+    Comença al: 0:01
+
+nadal-14.mp3 | Jingle Bells | Popular
+    Vídeo:   https://www.youtube.com/watch?v=3CWJNqyub3o
+             «Jingle Bells with Lyrics | Christmas Songs HD | Christmas Songs and Carols» · Christmas Songs and Carols - Love to Sing · 1:46
+    Nota:    versió clàssica en anglès
+    Comença al: 0:01
+
+nadal-15.mp3 | Last Christmas | Wham!
+    Vídeo:   https://www.youtube.com/watch?v=E8gmARGvPlI
+             «Wham! - Last Christmas (Official Video)» · WHAM! · 4:39
+    Comença al: 0:17
+
+nadal-16.mp3 | Let It Snow | Popular
+    Vídeo:   https://www.youtube.com/watch?v=Rnil5LyK_B0
+             «Dean Martin - Let It Snow! Let It Snow! Let It Snow! (Official Video)» · Dean Martin · 1:57
+    Comença al: 0:06
+
+nadal-17.mp3 | Los peces en el río | Popular
+    Vídeo:   https://www.youtube.com/watch?v=yfpBMrJZt1Q
+             «Los Peces En El Río, Villancico Animado - Mundo Canticuentos» · Mundo Canticuentos · 2:12
+    Comença al: 0:03
+
+nadal-18.mp3 | Noche de paz / Santa nit | Popular
+    Vídeo:   https://www.youtube.com/watch?v=hxgVn22M2GE
+             «Noche de Paz - Los Niños Cantores de Navidad (Villancicos) | Discos Fuentes» · Discos Fuentes Edimusica · 3:22
+    Comença al: 0:08
+
+nadal-19.mp3 | Per nosaltres i els de dalt | Joan Dausà
+    Vídeo:   https://www.youtube.com/watch?v=s0iHO_u7oAw
+             «PER NOSALTRES I ELS DE DALT - JOAN DAUSÀ» · Joan Dausà · 3:36
+    Comença al: 0:43
+
+nadal-20.mp3 | Quan somrius | Josep Thió
+    Vídeo:   https://www.youtube.com/watch?v=14hmLEs0u-8
+             «Quan Somrius- Altres cançons de nadal» · Música Global · 4:18
+    Comença al: 1:08
+
+nadal-21.mp3 | Rudolph the Red-Nosed Reindeer | Popular
+    Vídeo:   https://www.youtube.com/watch?v=VjL031bE9FA
+             «Rudolph the Red Nosed Reindeer | Christmas Song For Kids | Merry Christmas 2026» · TinyDreams Stories · 2:31
+    Comença al: 0:04
+
+nadal-22.mp3 | Santa Claus Is Comin' to Town | Popular
+    Vídeo:   https://www.youtube.com/watch?v=HSmsq2iq4bQ
+             «Santa Claus is coming to town (Lyrics - Children version)» · 3AManzoni1213 · 2:01
+    Nota:    versió infantil; n'hi ha una de Mariah Carey si la prefereixes
+    Comença al: 0:33
+
+nadal-23.mp3 | We Wish You a Merry Christmas | Popular
+    Vídeo:   https://www.youtube.com/watch?v=g-OF7KGyDis
+             «We Wish You a Merry Christmas with Lyrics | Christmas Carol & Song» · Christmas Songs and Carols - Love to Sing · 2:01
+    Comença al: 0:03
+
+nadal-24.mp3 | Ya vienen los Reyes Magos | Popular
+    Vídeo:   https://www.youtube.com/watch?v=UpnMf1J8Crw
+             «Los Villancicos - Ya Vienen los Reyes Magos (Cover Audio)» · Los Villancicos · 1:53
+    Comença al: 0:07
+
+BINGO 2 · ÈXITS
+
+exits-01.mp3 | Baby Shark | Pinkfong
+    Vídeo:   https://www.youtube.com/watch?v=XqZsoesa55w
+             «Baby Shark Dance | #babyshark Most Viewed Video | Animal Songs | PINKFONG Songs for Children» · Baby Shark - Pinkfong Kids’ Songs & Stories · 2:17
+    Comença al: 0:03
+
+exits-02.mp3 | Bailar pegados | Sergio Dalma
+    Vídeo:   https://www.youtube.com/watch?v=NPo0gfThXeA
+             «Sergio Dalma - Bailar Pegados» · Sergio Dalma · 2:26
+    Comença al: 0:39
+
+exits-03.mp3 | Boig per tu | Sau
+    Vídeo:   https://www.youtube.com/watch?v=g_wJtyNSWz4
+             «Sau -  Boig per tu (Versió estudi CD)» · Josep Mª Arbat · 4:17
+    Comença al: 0:51
+
+exits-04.mp3 | Bola de Drac (sintonia) | Sèrie de TV
+    Vídeo:   https://www.youtube.com/watch?v=L4auFrAK-mQ
+             «Dragon Ball Opening Catala» · Manel Ruiz · 1:45
+    Comença al: 0:17
+
+exits-05.mp3 | Bon dia | Els Pets
+    Vídeo:   https://www.youtube.com/watch?v=XgwnYXOfIkk
+             «Els Pets - Bon dia» · discmedielspets · 4:35
+    Comença al: 0:52
+
+exits-06.mp3 | Bzrp Music Sessions #53 | Shakira i Bizarrap
+    Vídeo:   https://www.youtube.com/watch?v=CocEMWdc7Ck
+             «SHAKIRA || BZRP Music Sessions #53/66» · Bizarrap · 3:38
+    Comença al: 0:38
+
+exits-07.mp3 | Como Camarón | Estopa
+    Vídeo:   https://www.youtube.com/watch?v=JmP89cIGJZM
+             «Estopa - Como Camaron (Videoclip)» · Estopa · 3:28
+    Comença al: 0:36
+
+exits-08.mp3 | Despacito | Luis Fonsi
+    Vídeo:   https://www.youtube.com/watch?v=kJQP7kiw5Fk
+             «Luis Fonsi - Despacito ft. Daddy Yankee» · Luis Fonsi · 4:42
+    Comença al: 1:21
+
+exits-09.mp3 | Doraemon (sintonia) | Sèrie de TV
+    Vídeo:   https://www.youtube.com/watch?v=iEeL-X6xYzU
+             «Doraemon Opening 1 (Català)» · Anime En Català · 1:12
+    Comença al: 0:00
+
+exits-10.mp3 | El gegant del pi | Popular
+    Vídeo:   https://www.youtube.com/watch?v=7tiffcIPeJo
+             «El gegant del pi - Fa La La» · SX3 · 1:11
+    Comença al: 0:00
+
+exits-11.mp3 | En Joan petit quan balla | Popular
+    Vídeo:   https://www.youtube.com/watch?v=p-klMFJ9kBM
+             «Joan Petit - Fa La La» · SX3 · 2:10
+    Comença al: 0:09
+
+exits-12.mp3 | Eres tú | Mocedades
+    Vídeo:   https://www.youtube.com/watch?v=A5vaIjBQnmk
+             «Mocedades - Eres tú  (video oficial Remasterizado)» · Mocedades · 3:16
+    Comença al: 0:54
+
+exits-13.mp3 | Eye of the Tiger | Survivor
+    Vídeo:   https://www.youtube.com/watch?v=btPJPFnesV4
+             «Survivor - Eye Of The Tiger (Official HD Video)» · Survivor Band · 4:05
+    Comença al: 1:21
+
+exits-14.mp3 | Hakuna Matata | El Rei Lleó
+    Vídeo:   https://www.youtube.com/watch?v=LYdG2w8jbws
+             «El Rey León - Hakuna Matata [ES-España] [HD]» · BSOFilmsandGames · 3:49
+    Nota:    en castellà
+    Comença al: 2:30
+
+exits-15.mp3 | L'Empordà | Sopa de Cabra
+    Vídeo:   https://www.youtube.com/watch?v=3gJ70Aqs9z0
+             «Sopa de Cabra - L' Empordà (En Directe)» · Sopa de Cabra · 3:53
+    Nota:    versió en directe, la més coneguda
+    Comença al: 1:04
+
+exits-16.mp3 | L'estaca | Lluís Llach
+    Vídeo:   https://www.youtube.com/watch?v=J-fFsUFAnUc
+             «L'estaca» · Lluís Llach · 2:25
+    Comença al: 0:41
+
+exits-17.mp3 | La gent que estimo | Oques Grasses
+    Vídeo:   https://www.youtube.com/watch?v=yGO3UPPuVKs
+             «OQUES GRASSES - LA GENT QUE ESTIMO & Rita Payés» · Oques Grasses · 4:00
+    Comença al: 1:02
+
+exits-18.mp3 | La Graciosa | Quevedo i Elvis Crespo
+    Vídeo:   https://www.youtube.com/watch?v=LZPLBSRnxSY
+             «LA GRACIOSA - Quevedo ft. Elvis Crespo (Official Video) | EL BAIFO» · Quevedo · 4:43
+    Comença al: 0:52
+
+exits-19.mp3 | La Patrulla Canina (sintonia) | Sèrie de TV
+    Vídeo:   https://www.youtube.com/watch?v=_hwBE-S1J-c
+             «Patrulla Canina España | La cancion oficial de la serie (Música) | Nick Jr.» · Nick Jr. en Español · 0:40
+    Nota:    en castellà; no n'he trobat cap de clara en català
+    Comença al: 0:00
+
+exits-20.mp3 | Les Tres Bessones (sintonia) | Sèrie de TV
+    Vídeo:   https://www.youtube.com/watch?v=xDy-LSh8LAQ
+             «Cançó de les tres bessones en català» · grabie “vulvimagnet” lizimo · 2:07
+    Comença al: 1:12
+
+exits-21.mp3 | Let It Go / ¡Suéltalo! | Frozen
+    Vídeo:   https://www.youtube.com/watch?v=50vRlmr04iU
+             «Gisela - ¡Suéltalo! (De "Frozen: El Reino del Hielo")» · disneymusicesVEVO · 3:47
+    Nota:    en castellà (¡Suéltalo!)
+    Comença al: 0:58
+
+exits-22.mp3 | Macarena | Los del Río
+    Vídeo:   https://www.youtube.com/watch?v=zWaymcVmJ-A
+             «Los Del Rio - Macarena (Bayside Boys Remix)» · Los del Rio Oficial · 3:43
+    Comença al: 0:40
+
+exits-23.mp3 | Mediterráneo | Joan Manuel Serrat
+    Vídeo:   https://www.youtube.com/watch?v=Cx5ENAFTLZg
+             «Joan Manuel Serrat - Mediterraneo (Lyric Video)» · Joan Manuel Serrat · 3:23
+    Comença al: 0:31
+
+exits-24.mp3 | Mediterrània | La Fúmiga
+    Vídeo:   https://www.youtube.com/watch?v=AQcRLOhO3Ng
+             «La Fúmiga - MEDITERRÀNIA ft. Flora (El Diluvi) i Man (VADEBO) | VIDEOCLIP | Espremedors (2019)» · La Fúmiga · 3:31
+    Comença al: 0:45
+
+exits-25.mp3 | Merlí (sintonia) | El vol del borinot
+    Vídeo:   https://www.youtube.com/watch?v=e3N7YVTWw-I
+             «MERLÍ.» · cameo · 0:31
+    Nota:    REVISA: no he pogut confirmar que sigui la sintonia de la sèrie
+    Comença al: 0:00
+
+exits-26.mp3 | NUEVAYoL | Bad Bunny
+    Vídeo:   https://www.youtube.com/watch?v=KU5V5WZVcVE
+             «BAD BUNNY - NUEVAYoL (Video Oficial) | DeBÍ TiRAR MáS FOToS» · Bad Bunny · 3:44
+    Comença al: 0:00
+
+exits-27.mp3 | Paquito el Chocolatero | Pasdoble
+    Vídeo:   https://www.youtube.com/watch?v=f7JzWQiBx5I
+             «Paquito el Chocolatero - Gustavo Pascual Falcó [Pasodoble]» · Pasodobles · 3:07
+    Comença al: 2:21
+
+exits-28.mp3 | Peppa Pig (sintonia) | Sèrie de TV
+    Vídeo:   https://www.youtube.com/watch?v=iUjKJzjGImw
+             «Peppa Pig | intro | versión 3 | Discovery Kids» · TonyDK · 0:15
+    Nota:    REVISA: és la capçalera (15 segons) en castellà de Llatinoamèrica
+    Comença al: 0:00
+
+exits-29.mp3 | Pokémon (sintonia) | Sèrie de TV
+    Vídeo:   https://www.youtube.com/watch?v=ereS6C9KJqU
+             «Pokémon: Hazte con todos (Opening en Castellano)» · Migeru99 · 1:01
+    Nota:    en castellà
+    Comença al: 0:00
+
+exits-30.mp3 | Potra salvaje | Isabel Aaiún
+    Vídeo:   https://www.youtube.com/watch?v=CZ-zGADsFSw
+             «Isabel Aaiún - Potra salvaje» · Isabel Aaiún · 3:27
+    Comença al: 0:50
+
+exits-31.mp3 | Resistiré | Dúo Dinámico
+    Vídeo:   https://www.youtube.com/watch?v=3G9UhSDXn2k
+             «Duo Dinamico - Resistiré (Lyric Video)» · Dúo Dinámico Oficial · 3:56
+    Comença al: 0:00   (FALTA EL FITXER)
+
+exits-32.mp3 | Sarà perché ti amo | Ricchi e Poveri
+    Vídeo:   https://www.youtube.com/watch?v=Nn1IeHL5DHY
+             «Ricchi E Poveri - Sarà perché ti amo (Thommys Popshow extra 17.12.1983)» · Ricchi e Poveri Official · 3:12
+    Comença al: 0:16
+
+exits-33.mp3 | Se fue | Laura Pausini
+    Vídeo:   https://www.youtube.com/watch?v=g-GBiuujmL8
+             «Se fué» · laurapausinitv · 4:41
+    Comença al: 0:53
+
+exits-34.mp3 | Shake It Off | Taylor Swift
+    Vídeo:   https://www.youtube.com/watch?v=Z4A9ZZo_rAE
+             «Taylor Swift - Shake It Off (Lyrics)» · 3:39
+    Comença al: 0:39
+
+exits-35.mp3 | Shin Chan (sintonia) | Sèrie de TV
+    Vídeo:   https://www.youtube.com/watch?v=qdtrb_vPqHc
+             «Shin Chan - Opening | Català» · Dibuixos en català · 1:04
+    Comença al: 0:00
+
+exits-36.mp3 | Stranger Things (sintonia) | Sèrie de TV
+    Vídeo:   https://www.youtube.com/watch?v=-RcPZdihrp4
+             «Stranger Things | Title Sequence [HD] | Netflix» · Stranger Things · 0:54
+    Comença al: 0:00
+
+exits-37.mp3 | Torero | Chayanne
+    Vídeo:   https://www.youtube.com/watch?v=GuZzuQvv7uc
+             «Chayanne - Torero» · 3:42
+    Comença al: 0:48
+
+exits-38.mp3 | Un beso y una flor | Nino Bravo
+    Vídeo:   https://www.youtube.com/watch?v=d65A4aD2hmg
+             «Nino Bravo - Un Beso Y Una Flor 1972» · Pedro Ct · 3:43
+    Comença al: 1:02
+
+exits-39.mp3 | Waka Waka | Shakira
+    Vídeo:   https://www.youtube.com/watch?v=dzsuE5ugxf4
+             «Waka Waka (Esto es Africa) (Cancion Oficial de la Copa Mundial de la FIFA� Sudafrica 2010)» · Shakira · 3:33
+    Comença al: 0:44
+
+exits-40.mp3 | We Are the Champions | Queen
+    Vídeo:   https://www.youtube.com/watch?v=04854XqcfCY
+             «Queen - We Are The Champions (Official Video Remastered)» · Queen Official · 3:05
+    Comença al: 0:32
+
+exits-41.mp3 | Y.M.C.A. | Village People
+    Vídeo:   https://www.youtube.com/watch?v=CS9OO0S5w2k
+             «Village People - YMCA (OFFICIAL Music Video 1978)» · Village People · 4:02
+    Comença al: 0:42
+
+exits-42.mp3 | Yellow Submarine | The Beatles
+    Vídeo:   https://www.youtube.com/watch?v=m2uTFF_3MaA
+             «The Beatles - Yellow Submarine» · The Beatles · 2:46
+    Comença al: 0:32
